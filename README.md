@@ -60,8 +60,8 @@ A source with no key is simply skipped, so you can start with only one.
 You need Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/martyotten/job-research-agents.git
-cd job-research-agents
+git clone https://github.com/martyotten/jobsearcher.git
+cd jobsearcher
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
