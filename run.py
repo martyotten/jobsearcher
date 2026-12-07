@@ -38,11 +38,14 @@ def main() -> None:
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
     settings = load_settings(args.config)
+    log = logging.getLogger("run")
+    log.info("Profile: %s from %s", settings.profile.name, args.config)
+    log.info("Target titles: %s", ", ".join(settings.profile.target_titles))
     sample = HERE / "sample_data" / "jobs.json" if args.sample else None
     briefs, paths = run_pipeline(settings, out_dir=args.out, sample_jobs=sample)
 
     print(f"\nDone: {len(briefs)} shortlisted jobs.")
-    print(f"Report: {paths['markdown']}")
+    print(f"Report: {paths['markdown']}  (each run writes a new file; older ones stay in the folder)")
 
 
 if __name__ == "__main__":
