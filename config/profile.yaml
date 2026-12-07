@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# YOUR JOB-SEARCH PROFILE
+# This is a PLACEHOLDER. Replace it with your own details; it's what the
+# searcher plans from, what the refiner judges against, and what the
+# talking-points coach draws on.
+# ---------------------------------------------------------------------------
+profile:
+  name: Alex Example
+  target_titles:
+    - Senior Software Engineer
+    - Backend Engineer
+  locations:            # cities or regions; "Remote" is added if remote_ok is true
+    - Austin, TX
+  remote_ok: true
+  salary_floor: 150000  # annual, in your local currency
+  must_haves:
+    - Python
+    - Cloud experience (AWS or GCP)
+  nice_to_haves:
+    - Small or mid-size company
+    - Hybrid or remote schedule
+  deal_breakers:
+    - Requires security clearance
+    - Fully on-site five days a week
+  resume: |
+    Senior software engineer with 8 years of experience building backend
+    services in Python and Go.
+
+    - Acme Corp (2021-now): led a team of 4 rebuilding the order pipeline on
+      AWS (Lambda, SQS, DynamoDB); cut processing time from 2 hours to 5 minutes.
+    - Widget Inc (2017-2021): built REST APIs serving 2M requests/day; moved
+      the monolith to Docker and Kubernetes.
+    - Skills: Python, Go, PostgreSQL, AWS, Terraform, CI/CD, mentoring.
+    - B.S. Computer Science.
+
+# ---------------------------------------------------------------------------
+# COMPANY JOB BOARDS (no API key needed)
+# Add companies you'd love to work for. Find the name in their careers URL:
+#   boards.greenhouse.io/<name>   or   job-boards.greenhouse.io/<name>
+#   jobs.lever.co/<name>
+# ---------------------------------------------------------------------------
+companies:
+  greenhouse:
+    - anthropic
+    - airbnb
+  lever:
+    - plaid
+
+# ---------------------------------------------------------------------------
+# PIPELINE KNOBS
+# ---------------------------------------------------------------------------
+search:
+  max_queries: 3      # search strings sent to JSearch/Adzuna (watch free-tier limits)
+  max_age_days: 14    # ignore listings older than this
+  min_score: 70       # refiner score (0-100) needed to make the shortlist
+  max_shortlist: 10   # talking points are written for at most this many jobs

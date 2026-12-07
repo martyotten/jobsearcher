@@ -1,0 +1,80 @@
+[
+  {
+    "id": "sample:1",
+    "source": "sample",
+    "title": "Senior Backend Engineer (Python)",
+    "company": "Northwind Logistics",
+    "location": "Austin, TX (Hybrid, 2 days/week)",
+    "remote": false,
+    "salary_min": 160000,
+    "salary_max": 190000,
+    "url": "",
+    "posted_at": "",
+    "description": "Northwind is modernizing its shipment tracking platform. You'll design event-driven services in Python on AWS (Lambda, SQS, DynamoDB), mentor two mid-level engineers and own our CI/CD pipelines. Requirements: 6+ years backend experience, strong Python, production AWS experience, Terraform a plus. Team of 25 engineers."
+  },
+  {
+    "id": "sample:2",
+    "source": "sample",
+    "title": "Staff Software Engineer, Platform",
+    "company": "Bluebird Health",
+    "location": "Remote (US)",
+    "remote": true,
+    "salary_min": 185000,
+    "salary_max": 225000,
+    "url": "",
+    "posted_at": "",
+    "description": "Lead the architecture of our Go and Kubernetes based platform serving 300 hospitals. You will set technical direction across three teams. Requirements: 10+ years experience, deep Kubernetes and Go, experience with HIPAA environments, prior staff-level scope."
+  },
+  {
+    "id": "sample:3",
+    "source": "sample",
+    "title": "Backend Engineer",
+    "company": "Cobalt Defense Systems",
+    "location": "Arlington, VA (On-site)",
+    "remote": false,
+    "salary_min": 140000,
+    "salary_max": 170000,
+    "url": "",
+    "posted_at": "",
+    "description": "Build Python services for mission planning software. Must hold an active TS/SCI security clearance. On-site five days a week in Arlington."
+  },
+  {
+    "id": "sample:4",
+    "source": "sample",
+    "title": "Senior Software Engineer - Data Pipelines",
+    "company": "Lumen Analytics",
+    "location": "Remote",
+    "remote": true,
+    "salary_min": null,
+    "salary_max": null,
+    "url": "",
+    "posted_at": "",
+    "description": "Small (40 person) analytics startup. Build batch and streaming data pipelines in Python on GCP (Pub/Sub, Dataflow, BigQuery). You'll work closely with the founders. Requirements: 5+ years Python, cloud data services, PostgreSQL. Experience with dbt is a plus."
+  },
+  {
+    "id": "sample:5",
+    "source": "sample",
+    "title": "Frontend Engineer (React)",
+    "company": "Pixelcraft Studio",
+    "location": "Austin, TX",
+    "remote": false,
+    "salary_min": 120000,
+    "salary_max": 145000,
+    "url": "",
+    "posted_at": "",
+    "description": "Build beautiful interfaces in React and TypeScript for our design tools. 4+ years frontend experience required."
+  },
+  {
+    "id": "sample:6",
+    "source": "sample",
+    "title": "Senior Software Engineer, Payments API",
+    "company": "Harbor Pay",
+    "location": "Austin, TX or Remote",
+    "remote": true,
+    "salary_min": 150000,
+    "salary_max": 175000,
+    "url": "",
+    "posted_at": "",
+    "description": "Own high-volume REST APIs that move money for 10,000 merchants. Python and PostgreSQL on AWS. You'll improve reliability (99.99% target), lead incident reviews and mentor engineers. Requirements: 6+ years backend, API design at scale, AWS. Payments experience a plus but not required."
+  }
+]
