@@ -57,18 +57,42 @@ A source with no key is simply skipped, so you can start with only one.
 
 ## Setup
 
-You need Python 3.10 or newer.
+### 1. Install Python 3.12 (or anything 3.10+)
+
+The Claude SDK needs **Python 3.10 or newer**. Check yours with:
+
+```bash
+python3 --version
+```
+
+**On a Mac**, the built-in `python3` is usually 3.9, which is too old: pip will
+fail with `No matching distribution found for anthropic>=2.17.0`. Fix it by
+installing a newer Python, either:
+
+- the macOS installer from [python.org/downloads](https://www.python.org/downloads/)
+  (after installing, open a **new** Terminal window), or
+- Homebrew: `brew install python@3.12`
+
+Then confirm `python3.12 --version` works.
+
+### 2. Create a virtual environment and install
 
 ```bash
 git clone https://github.com/martyotten/jobsearcher.git
 cd jobsearcher
-python -m venv .venv
+
+python3.12 -m venv .venv         # use the new Python, not plain python3
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python --version                 # should now say 3.12.x
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 cp .env.example .env             # then fill in the keys below
 ```
 
-### Get your keys
+If you already made a `.venv` with the old Python, delete it first:
+`deactivate; rm -rf .venv`, then run the steps above again.
+
+### 3. Get your keys
 
 1. **Claude.** Easiest: install the `ant` CLI and run `ant auth login`, which
    signs you in through your browser (this is a Claude Console account,
@@ -88,7 +112,7 @@ cp .env.example .env             # then fill in the keys below
 4. **Greenhouse / Lever.** No keys. Add the companies you care about to
    `config/profile.yaml`.
 
-### Fill in your profile
+### 4. Fill in your profile
 
 Edit `config/profile.yaml`. The one in the repo is a **placeholder** for a
 made-up backend engineer. The refiner and talking-points agents are only as
