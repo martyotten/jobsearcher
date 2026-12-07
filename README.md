@@ -114,15 +114,26 @@ If you already made a `.venv` with the old Python, delete it first:
 
 ### 4. Fill in your profile
 
-Edit `config/profile.yaml`. The one in the repo is a **placeholder** for a
-made-up backend engineer. The refiner and talking-points agents are only as
-good as this file, so paste in your real resume, target titles, locations,
-salary floor, must-haves and deal-breakers.
+Edit `config/profile.yaml`. It holds your target titles, seniority,
+locations, salary floor, must-haves, deal-breakers and a resume summary. The
+searcher plans from it, the refiner judges every listing against it, and the
+talking-points coach draws on the resume. The better this file, the better the
+shortlist.
+
+Two settings give you direct control when results drift:
+
+- `search_queries`: exact search strings to use instead of Claude's plan.
+- `exclude_title_keywords`: words that drop a listing by its title
+  (matched as whole words, so `cto` never matches "Director").
+
+Executive roles at a particular company are often posted only on its own
+careers site, so list target companies under `companies:` too.
 
 ## Run it
 
 ```bash
-# 1. Try it first with the bundled sample listings (needs only Claude access):
+# 1. Try it first with the bundled sample listings (needs only Claude access).
+#    They're made-up executive and non-executive roles, to show the filtering:
 python run.py --sample
 
 # 2. The real thing, using your job API keys:

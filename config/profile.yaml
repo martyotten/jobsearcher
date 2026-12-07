@@ -1,37 +1,96 @@
 # ---------------------------------------------------------------------------
 # YOUR JOB-SEARCH PROFILE
-# This is a PLACEHOLDER. Replace it with your own details; it's what the
-# searcher plans from, what the refiner judges against, and what the
-# talking-points coach draws on.
+# Inferred from your resume (Dec 2026). Items marked GUESS are assumptions:
+# change them to what you actually want. Contact details are left out on purpose.
 # ---------------------------------------------------------------------------
 profile:
-  name: Alex Example
+  name: Marty Otten
+  seniority: Executive (VP, SVP or C-level technology leader)
   target_titles:
-    - Senior Software Engineer
-    - Backend Engineer
-  locations:            # cities or regions; "Remote" is added if remote_ok is true
-    - Austin, TX
+    - Chief Information Officer
+    - Chief Technology Officer
+    - Chief Digital Officer
+    - Chief AI Officer
+    - SVP / VP of Information Technology
+    - VP of Digital or Digital Transformation
+    - Head of AI / VP of AI Strategy
+  industries:             # preferred, not required
+    - Healthcare and health tech
+    - Life sciences
+    - Retail and e-commerce
+    - Insurance and financial services
+  locations:
+    - Minneapolis, MN     # covers the Twin Cities metro on most boards
   remote_ok: true
-  salary_floor: 150000  # annual, in your local currency
+  salary_floor: 250000    # GUESS: base salary in USD
   must_haves:
-    - Python
-    - Cloud experience (AWS or GCP)
+    - VP level or above, or a CIO/CTO/CDO/CAIO title
+    - Leads a technology organization (not an individual contributor role)
+    - Remote, or based in the Minneapolis-St. Paul area
   nice_to_haves:
-    - Small or mid-size company
-    - Hybrid or remote schedule
+    - Enterprise AI or generative AI strategy in scope
+    - Digital commerce, CRM or customer-facing platforms in scope
+    - P&L or large budget ownership
+    - Reports to the CEO or the executive team
   deal_breakers:
-    - Requires security clearance
-    - Fully on-site five days a week
+    - Individual contributor, manager or director-level roles
+    - Relocation outside the Twin Cities (GUESS)
+    - On-site roles outside the Twin Cities
   resume: |
-    Senior software engineer with 8 years of experience building backend
-    services in Python and Go.
+    Technology executive with 25 years of progressive leadership in AI strategy
+    and enterprise transformation. Has led 400+ person global engineering and
+    product organizations in regulated, high-availability environments, with
+    full P&L accountability. Trusted advisor to CEOs, executive teams and boards.
 
-    - Acme Corp (2021-now): led a team of 4 rebuilding the order pipeline on
-      AWS (Lambda, SQS, DynamoDB); cut processing time from 2 hours to 5 minutes.
-    - Widget Inc (2017-2021): built REST APIs serving 2M requests/day; moved
-      the monolith to Docker and Kubernetes.
-    - Skills: Python, Go, PostgreSQL, AWS, Terraform, CI/CD, mentoring.
-    - B.S. Computer Science.
+    Illumina (global life sciences / health tech), VP Information Technology and
+    former Interim CIO, 2023-present
+    - Leads technology for global customer-facing services, digital commerce,
+      CRM and field service; served as interim CIO through an organizational
+      transformation.
+    - Set the enterprise AI roadmap and responsible-AI governance; launched the
+      company's first customer-facing generative AI chatbot.
+    - Built a single view of the customer on Salesforce Data Cloud ($13M annual
+      revenue); expanded global e-commerce (+$23M annual revenue); digital
+      channels generate $1B+ a year.
+    - Oversees integration with back-end systems including the SAP S/4 upgrade.
+    - Cut delivery cost by $2M+ a year via global tech hubs in India and Mexico.
+
+    Optum Technology / UnitedHealth Group, 2018-2023
+    - CIO, UMR (UnitedHealthcare's $3B+ third-party administrator, 6M+ members),
+      2022-2023: owned technology strategy, engineering, digital and P&L; led a
+      400+ person global team; built an enterprise data platform with a 360-degree
+      view of members, providers, employers and brokers; launched a mobile
+      platform for 6M+ members.
+    - VP Software Engineering & DevOps, 2018-2022: led global DevOps teams for
+      banking, billing, finance and value-based care; set Agile/product-model
+      standards for UnitedHealthcare.
+
+    Bellacor.com (e-commerce), CTO, 2017-2018: led NetSuite ERP/OMS/CRM
+    implementation and the first modern services layer; owned all IT functions
+    and partnered with the CEO and board.
+
+    Gander Mountain (omnichannel retail), Director Commerce Technology, 2016-2017.
+
+    Target Corporation, 2001-2016: senior manager for Target.com and digital
+    channels; led the $22M re-platform of Target.com to the cloud across 30+
+    product teams; managed global engineering for item, price and promotion;
+    led guest data security, tokenization and the enterprise PMO.
+
+    Education: MBA, University of St. Thomas; BS, University of Minnesota;
+    Executive AI education, Carnegie Mellon (2020).
+    Board member, Minnesota Tech For Success (digital equity nonprofit), 2025-present.
+
+  # Optional: words that drop a listing by its title, on top of Claude's own list.
+  exclude_title_keywords:
+    - intern
+    - engineer i
+    - engineer ii
+    - analyst
+    - specialist
+    - coordinator
+    - administrator
+    - technician
+    - consultant
 
 # ---------------------------------------------------------------------------
 # COMPANY JOB BOARDS (no API key needed)
@@ -39,18 +98,17 @@ profile:
 #   boards.greenhouse.io/<name>   or   job-boards.greenhouse.io/<name>
 #   jobs.lever.co/<name>
 # ---------------------------------------------------------------------------
+# Executive roles at a specific company are often posted only on its own
+# careers site, so add companies you'd like to work for here.
 companies:
-  greenhouse:
-    - anthropic
-    - airbnb
-  lever:
-    - plaid
+  greenhouse: []
+  lever: []
 
 # ---------------------------------------------------------------------------
 # PIPELINE KNOBS
 # ---------------------------------------------------------------------------
 search:
-  max_queries: 3      # search strings sent to JSearch/Adzuna (watch free-tier limits)
-  max_age_days: 14    # ignore listings older than this
+  max_queries: 4      # search strings sent to JSearch/Adzuna (watch free-tier limits)
+  max_age_days: 30    # ignore listings older than this
   min_score: 70       # refiner score (0-100) needed to make the shortlist
   max_shortlist: 10   # talking points are written for at most this many jobs

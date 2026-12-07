@@ -30,8 +30,8 @@ class Settings:
     profile: Profile
     greenhouse_boards: list[str] = field(default_factory=list)
     lever_companies: list[str] = field(default_factory=list)
-    max_queries: int = 3
-    max_age_days: int = 14
+    max_queries: int = 4
+    max_age_days: int = 30
     min_score: int = 70
     max_shortlist: int = 10
 
@@ -44,8 +44,8 @@ def load_settings(path: str | Path) -> Settings:
         profile=Profile(**data["profile"]),
         greenhouse_boards=companies.get("greenhouse") or [],
         lever_companies=companies.get("lever") or [],
-        max_queries=search.get("max_queries", 3),
-        max_age_days=search.get("max_age_days", 14),
+        max_queries=search.get("max_queries", 4),
+        max_age_days=search.get("max_age_days", 30),
         min_score=search.get("min_score", 70),
         max_shortlist=search.get("max_shortlist", 10),
     )

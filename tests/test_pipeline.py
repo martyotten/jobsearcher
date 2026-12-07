@@ -23,7 +23,9 @@ ROOT = Path(__file__).parent.parent
 def fake_ask_claude(*, system, prompt, output, **kwargs):
     """Stands in for llm.ask_claude and returns a canned answer per agent."""
     if output is SearchPlan:
-        return SearchPlan(queries=["backend engineer"], title_keywords=["backend", "software engineer"])
+        return SearchPlan(
+            queries=["backend engineer"], title_keywords=["backend", "software engineer"], exclude_keywords=[]
+        )
     if output is RefinerResult:
         # Score every sample job: id 1 and 6 high, the rest low.
         verdicts = []
@@ -65,11 +67,11 @@ def test_sample_run_end_to_end(tmp_path):
 
     assert [b.job.id for b in briefs] == ["sample:1", "sample:6"]  # made-up id ignored
     report = paths["markdown"].read_text()
-    assert "Northwind Logistics" in report and "Screened **6** listings" in report
+    assert "Northwind Health Partners" in report and "Screened **6** listings" in report
 
 
 def test_searcher_filters_and_dedupes(monkeypatch):
-    def fake_jsearch(query, location):
+    def fake_jsearch(query, location, **kwargs):
         return [
             JobListing(id="jsearch:1", source="jsearch", title="Backend Engineer", company="Acme", description="short"),
             JobListing(id="adz:9", source="adzuna", title="Backend Engineer", company="ACME", description="much longer text"),
@@ -78,10 +80,21 @@ def test_searcher_filters_and_dedupes(monkeypatch):
         ]
 
     monkeypatch.setattr(searcher, "search_jsearch", fake_jsearch)
-    monkeypatch.setattr(searcher, "search_adzuna", lambda q, l: [])
+    monkeypatch.setattr(searcher, "search_adzuna", lambda q, l, **kw: [])
     settings = pipeline.load_settings(ROOT / "config" / "profile.yaml")
     settings.profile.locations = []
     settings.profile.remote_ok = False
 
     jobs = searcher.run_searcher(settings.profile, [], [])
     assert [j.id for j in jobs] == ["adz:9"]  # sales dropped, stale dropped, duplicate merged
+
+
+def test_title_match_is_whole_word():
+    jobs = [
+        JobListing(id="a", source="t", title="Director of Marketing", company="x"),
+        JobListing(id="b", source="t", title="CTO", company="x"),
+        JobListing(id="c", source="t", title="VP, Information Technology", company="x"),
+        JobListing(id="d", source="t", title="IT Business Analyst", company="x"),
+    ]
+    kept = searcher._filter_titles(jobs, ["cto", "vp", "information technology"], ["analyst"])
+    assert [j.id for j in kept] == ["b", "c"]  # "cto" must not match "DireCTOr"

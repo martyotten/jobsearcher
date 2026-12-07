@@ -20,7 +20,12 @@ def search_jsearch(query: str, location: str = "", date_posted: str = "week") ->
     if not key:
         return []
 
-    full_query = f"{query} in {location}" if location else query
+    if location.lower() == "remote":
+        full_query = f"{query} remote"
+    elif location:
+        full_query = f"{query} in {location}"
+    else:
+        full_query = query
     resp = requests.get(
         URL,
         headers={"X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"},

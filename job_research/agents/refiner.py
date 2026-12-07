@@ -20,15 +20,25 @@ from ..models import JobListing, Profile, RefinerResult, ScoredJob
 
 log = logging.getLogger(__name__)
 
-SYSTEM = """You are a sharp, honest career advisor screening job listings for one
-candidate. Judge each listing against the candidate's profile.
+SYSTEM = """You are a sharp, honest career advisor screening job
+listings for one candidate. Judge each listing against the candidate's profile
+and resume.
 
-Scoring guide:
-- 80-100 shortlist: strong title match, meets the must-haves, location works,
-  pay at or above the floor (or not stated), no deal-breakers.
-- 50-79 maybe: decent fit with one notable gap or unknown.
-- 0-49 skip: wrong role or level, a deal-breaker, location doesn't work,
-  or pay clearly below the floor.
+Check these first; failing any one means "skip" (score under 50):
+- Level: the role must match the candidate's seniority. A role the candidate
+  would have managed several levels down (e.g. a manager or individual
+  contributor role for a VP/C-level candidate) is a skip, however good the
+  company or the keywords.
+- Field: the role must be in the candidate's functional area (for example
+  technology leadership), not just mention it in passing.
+- Location: on-site or hybrid outside the candidate's locations is a skip
+  unless the listing allows remote work and the candidate is open to remote.
+- Deal-breakers and pay clearly below the floor.
+
+Then score the rest:
+- 80-100 shortlist: right level and field, scope and responsibilities that match
+  what the resume shows the candidate has done, must-haves met.
+- 50-79 maybe: right level, but a notable gap or unknown (industry, scope, pay).
 
 Be strict: a shortlist the candidate can trust is worth more than a long one.
 Missing information (e.g. no salary listed) is a concern, not a reason to skip.

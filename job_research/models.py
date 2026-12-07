@@ -29,6 +29,10 @@ from pydantic import BaseModel, Field
 class Profile(BaseModel):
     name: str = "Your Name"
     target_titles: list[str]
+    # e.g. "Executive (VP / C-level)" or "Senior individual contributor".
+    # The refiner skips roles clearly above or below this level.
+    seniority: str = ""
+    industries: list[str] = Field(default_factory=list)  # preferred, not required
     locations: list[str] = Field(default_factory=list)
     remote_ok: bool = True
     salary_floor: int | None = None
@@ -36,6 +40,9 @@ class Profile(BaseModel):
     nice_to_haves: list[str] = Field(default_factory=list)
     deal_breakers: list[str] = Field(default_factory=list)
     resume: str = ""
+    # Optional manual control over the searcher. Leave empty to let Claude plan.
+    search_queries: list[str] = Field(default_factory=list)
+    exclude_title_keywords: list[str] = Field(default_factory=list)
 
 
 # --------------------------------------------------------------------------- #
@@ -60,6 +67,9 @@ class SearchPlan(BaseModel):
     queries: list[str] = Field(description="Job-board search strings, e.g. 'senior data engineer'")
     title_keywords: list[str] = Field(
         description="Lowercase words or phrases; a listing whose title contains none of them is dropped"
+    )
+    exclude_keywords: list[str] = Field(
+        description="Lowercase words or phrases; a listing whose title contains any of them is dropped"
     )
 
 
